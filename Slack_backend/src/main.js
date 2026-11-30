@@ -9,10 +9,11 @@ import usuarios_router from "./routes/usuarios.routers.js";
 import authMiddleware from "./middleware/auth.middleware.js";
 import workspaces_router from "./routes/workspaces.routers.js";
 import cors from "cors"
+import ENVIRONMENT from "./config/environment.config.js";
 
 
 
-const PORT = 8080
+const PORT = ENVIRONMENT.PORT
 
 const app= express()
 
