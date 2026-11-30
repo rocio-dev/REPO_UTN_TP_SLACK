@@ -1,5 +1,11 @@
     {
     "version": 2,
+    "builds": [
+        {
+        "src": "scr/main.js",
+        "use": "@vercel/node"
+        }
+    ],
     "routes": [
         {
         "src": "/(.*)",
