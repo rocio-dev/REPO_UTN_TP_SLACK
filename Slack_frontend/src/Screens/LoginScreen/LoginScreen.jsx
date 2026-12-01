@@ -1,27 +1,24 @@
 import React, { useState } from "react";
 import useForm from "../../hooks/useForm";
 import { login } from "../../auth.services";
+import useRequest from "../../hooks/useRequest";
 
 function LoginScreen(){
 
     const initial_state= {email: '', password: ''}
     const {formState, handleChangeInput}= useForm(initial_state)
-    const [ApiResponse, setApiResponse]= useState({response:null,error:null,loading:false})
+    const {loading,response,error, sendRequest}= useRequest()
 
     async function handleSubmit(event){
         event.preventDefault()
+        sendRequest(
+            async ()=> login(formState.email, formState.password)
+        )
         console.log('Un usuario intenta logearse', formState)
-        try{
-            setApiResponse ({loading:true, error:null, response: null})
-            const respuesta= await login(formState.email, formState.password)
-            setApiResponse ({loading:false, error:null, response: respuesta})
-        }
-        catch(error){
-            setApiResponse({loading:false, error: error.message, response:null})
-        }
+
+
     }
     
-    console.log('[Estado de Login]',ApiResponse)
 
     
     return(
@@ -50,15 +47,15 @@ function LoginScreen(){
                 </div>
 
                 {
-                    ApiResponse.error && !ApiResponse.loading && <span style={{color:'red'}}>ERROR: {ApiResponse.error} </span>
+                    error && !loading && <span style={{color:'red'}}>ERROR: {error} </span>
                 }
                 {
-                    ApiResponse.loading
+                    loading
                     ? <button type="submit" disabled={true}>Cargando...</button>
                     : <button type="submit">Iniciar sesión</button>
                 }
                 {
-                    ApiResponse.response && !ApiResponse.loading && <span style={{color:'greenyellow'}}> Inicio de sesion exitosa</span>
+                    response && !loading && <span style={{color:'greenyellow'}}> Inicio de sesion exitosa</span>
                 }
             </form>
         </div>
