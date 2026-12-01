@@ -1,6 +1,6 @@
 import connectMongoDB from "./config/connectDB.js";
 
-connectMongoDB();
+//connectMongoDB();
 
 import express, { request, response } from 'express'
 import middleware_error_server from "./middleware/error.middleware.js";
@@ -21,6 +21,18 @@ const app= express()
 //A esto se le llama "Middleware"
 app.use(cors())
 app.use(express.json())
+app.use(async (req, res, next) => {
+    try {
+        await connectMongoDB();
+        next();
+    } catch (error) {
+        console.error("Error conectando MongoDB:", error);
+
+        res.status(503).json({
+            message: "No se pudo conectar a la base de datos"
+        });
+    }
+});
 
 
 app.use(
