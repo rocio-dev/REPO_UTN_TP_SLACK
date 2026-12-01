@@ -9,7 +9,10 @@ class MemberRepository {
         const resultado= await Miembro.create({
             id_usuario: user_id,
             id_espacio_trabajo: workspace_id,
-            rol: role}
+            rol: role,
+            activo: true
+        
+        }
         )
         return resultado;
     }

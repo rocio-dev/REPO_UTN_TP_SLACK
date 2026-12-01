@@ -10,7 +10,7 @@ workspaces_router.get('/:workspace_id', workspaceMiddleware([]),
     async (request,response) =>{
 
             return response.send({
-                message: "Consegui los detalles del usuario exitosamente",
+                message: "Consegui los detalles del espacio de trabajo exitosamente",
                 ok: true,
                 status: 200,
                 data: {
