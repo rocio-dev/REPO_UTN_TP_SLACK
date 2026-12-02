@@ -1,7 +1,8 @@
-import React from "react";
+import React, { useEffect } from "react";
 import useForm from "../../hooks/useForm";
 import useRequest from "../../hooks/useRequest";
 import { registro } from "../../services/auth.services";
+import { useNavigate } from "react-router";
 import "./RegistroScreen.css";
 
 function RegistroScreen(){
@@ -15,9 +16,11 @@ function RegistroScreen(){
                 async ()=> registro(formState.name, formState.email, formState.password)
         )
     }
+
     return(
         <div className="registro-contenedor">
             <div className="registro-tarjeta">
+                <img src="/logo.svg" alt="Slack" className="logo" />
                 <h1 className="registro-titulo">
                     Registrate
                 </h1>
@@ -49,7 +52,7 @@ function RegistroScreen(){
                         : <button type="submit" className="registro-boton">Registrate</button>
                     }
                     {
-                        response && !loading && <span className="registro-mensaje-exito"> Te registraste correctamente</span>
+                        response && !loading && <span className="registro-mensaje-exito"> Te registraste correctamente. Revisa tu email para verificar tu cuenta</span>
                     }
                 </form>
                 <p className="registro-link">

@@ -53,3 +53,22 @@ export async function registro(name, email, password) {
 
         return respuesta_body
 }
+
+export async function verificarEmail(token) {
+    const URL_API= import.meta.env.VITE_APP_URL_BACKEND
+    const respuesta_http= await fetch(`${URL_API}/api/auth/verifica_email/${token}`,
+        {
+            method: 'GET',
+            headers:{
+                'Content-Type': "application/json"
+            }
+        }
+    )
+    const respuesta_body= await respuesta_http.json()
+
+    if(!respuesta_body.ok){
+        throw new Error(respuesta_body.message)
+    }
+
+    return respuesta_body
+}

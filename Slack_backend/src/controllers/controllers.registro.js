@@ -58,8 +58,8 @@ export async function registrarse (request, response) {
                     <body>
                         <h1>Bienvenido a nuestra plataforma </h1>
                         <p>Necesitamos que verifiques tu correo de gmail</p>
-                        <a href='${ENVIRONMENT.URL_BACKEND}/api/auth/verifica_email/${token_verificar_email}>
-                        Click aqui para verificar tu cuenta</a href>
+                        <a href='${ENVIRONMENT.URL_FRONTEND}/verify-email?token_email_verificado=${token_verificar_email}'>
+                        Click aqui para verificar tu cuenta</a>
                     </body>
                     `
                 }
@@ -156,10 +156,67 @@ export async function verificarEmail(request, response){
         }
 
         await usuario_repository.actualizarX_ID(usuario_encontrado._id,{email_verificado: true})
+    
 
 return response.status(200).send({
     ok: true,
     status: 200,
     message:"Usuario verificado existosamente"
 })
+}
+
+export async function resendVerificarEmail(request, response){
+    const {email}= request.params
+
+    if(!email){
+        throw new ServerError("El email es requerido", 400)
+    }
+
+    const usuario_encontrado= await usuario_repository.BuscarUsuarioporEmail(email)
+    if (!usuario_encontrado){
+        throw new ServerError("Usuario no encontrado",404)
+    }
+
+    if(!usuario_encontrado.activo){
+        throw new ServerError(
+            "El Usuario esta desactivado de la plataforma. Si esto lo consideras un error contactate con nuestro soporte",
+            400
+        )
+    }
+
+    if(usuario_encontrado.email_verificado){
+        throw new ServerError("Ya estas verificado", 400)
+    }
+
+    const token_verificar_email= jwt.sign(
+        {
+            email:email
+        },
+        ENVIRONMENT.JWT_SECRET_KEY,
+        {
+            expiresIn: '7d'
+        }
+    )
+
+    await mailer_transporter.sendMail(
+        {
+            to: email,
+            from: ENVIRONMENT.GMAIL_USER,
+            subject:'Reenvío: Verifica tu cuenta',
+            html:`
+            <body>
+                <h1>Bienvenido a nuestra plataforma </h1>
+                <p>Necesitamos que verifiques tu correo de gmail</p>
+                <a href='${ENVIRONMENT.URL_FRONTEND}/verify-email?token_email_verificado=${token_verificar_email}'>
+                Click aqui para verificar tu cuenta</a>
+            </body>
+            `
+        }
+    )
+
+    return response.status(200).send({
+        ok: true,
+        status: 200,
+        message:"Se reenvió el correo de verificación"
+    })
 }

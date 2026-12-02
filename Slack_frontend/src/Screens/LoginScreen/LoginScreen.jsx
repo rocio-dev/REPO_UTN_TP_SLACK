@@ -34,6 +34,7 @@ function LoginScreen(){
     return(
         <div className="login-contenedor">
             <div className="login-tarjeta">
+                <img src="/logo.svg" alt="Slack" className="logo" />
                 <h1 className="login-titulo">
                     Inicia tu sesión
                 </h1>
