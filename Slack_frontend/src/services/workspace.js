@@ -1,6 +1,8 @@
 export async function traerLosEspaciosTrabajos() {
+    const URL_API= import.meta.env.VITE_APP_URL_BACKEND
+
     const credencial_token= localStorage.getItem('credencial_token')
-    const respuesta_http= await fetch('http://localhost:8080/api/workspaces',
+    const respuesta_http= await fetch(URL_API+ '/api/workspaces',
         {
             method:'GET',
             headers:{

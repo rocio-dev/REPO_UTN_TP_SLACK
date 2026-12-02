@@ -1,47 +1,19 @@
-import React, { useEffect } from "react";
-import useRequest from "../../hooks/useRequest";
-import { traerLosEspaciosTrabajos } from "../../services/workspace";
+import Workspacelist from "../../Componentes/ListaWorkspaces/Workspacelist";
 
-function HomeScreen(){
 
-    const {loading,error,response, sendRequest}= useRequest()
-
-    useEffect(
-        ()=>{
-            sendRequest(
-                ()=> traerLosEspaciosTrabajos()
-            )
-        },
-        []
-    )
-
-    let content= null
-    if(loading){
-        content= <p>Cargando...</p>
-    }
-
-    else if(error){
-        content =<p style= {{color: 'red'}}>ERROR:{error}</p>
-    }
-
-    else if (!response) {
-        content= <button>Recargar</button>
-    }
-
-    else if(response.data.workspaces.leght===0){
-        content= <p>Todavia no tenes espacio de trabajo</p> <button>Crear Espacio de Trabajo</button>
-    }
-
-    else{
-    }
-    return(
-
+function HomeScreen() {
+    
+    return (
         <div>
-            <h1>
-                Bienvenido a Slack
-            </h1>
+            <h1>Bienvenido a Slack</h1>
+            <div>
+                <h3>
+                    Tus espacios de trabajo
+                </h3>
+                    <Workspacelist/>
+            </div>
         </div>
-    )
+    );
 }
 
-export default HomeScreen
+export default HomeScreen;

@@ -22,19 +22,21 @@ class WorkspaceRepository {
     async buscarTodoslosEspaciosTrabajos(id_usuario) {
         const resultado = await Miembro
         .find({ id_usuario: id_usuario })
-        .select('role fecha_de_creacion id_espacio_trabajo')
+        .select('rol fecha_creacion id_espacio_trabajo')
         .populate(
                 'id_espacio_trabajo',
                 'nombre descripcion fecha_de_creacion'
             )
-        return resultado.map(
+        return resultado
+        .filter(membresia => membresia.id_espacio_trabajo)
+        .map(
             membresia =>{
                 return{
                     member_id: membresia._id,
-                    member_rol:membresia._rol,
+                    member_rol:membresia.rol,
                     workspace_id: membresia.id_espacio_trabajo._id,
-                    workspace_nombre:membresia.id_espacio_trabajo._nombre,
-                    workspace_fecha_de_creacion:membresia.id_espacio_trabajo._fecha_de_creacion
+                    workspace_nombre:membresia.id_espacio_trabajo.nombre,
+                    workspace_fecha_de_creacion:membresia.id_espacio_trabajo.fecha_de_creacion
                 }
             }
         )

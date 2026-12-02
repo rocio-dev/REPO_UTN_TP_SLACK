@@ -4,8 +4,9 @@ Aca va a estar la interaccion con nuestra API
 
 export async function login(email, password) {
 
+    const URL_API= import.meta.env.VITE_APP_URL_BACKEND
 
-        const respuesta_http= await fetch('http://localhost:8080/api/auth/login',
+        const respuesta_http= await fetch( URL_API +'/api/auth/login',
             {
                 method: 'POST',
                 headers:{
@@ -29,7 +30,7 @@ export async function login(email, password) {
 }
 
 export async function registro(name, email, password) {
-    const respuesta_http= await fetch('http://localhost:8080/api/auth/registro',
+    const respuesta_http= await fetch(URL_API +'/api/auth/registro',
         {
             method:'POST',
             headers:{
