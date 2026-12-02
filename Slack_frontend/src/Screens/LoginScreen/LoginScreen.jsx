@@ -21,7 +21,7 @@ function LoginScreen(){
     useEffect(
         ()=>{
             if(response && response.data){
-                localStorage.setItem('auth_token', response.data.auth_token)
+                localStorage.setItem('credencial_token', response.data.credencial_token)
                 navigate('/')
             }
         },

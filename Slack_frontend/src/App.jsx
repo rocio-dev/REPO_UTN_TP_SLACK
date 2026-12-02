@@ -3,11 +3,16 @@ import { Route, Routes } from "react-router";
 import HomeScreen from "./Screens/HomeScreen/HomeScreen";
 import LoginScreen from "./Screens/LoginScreen/LoginScreen";
 import RegistroScreen from "./Screens/RegistroScreen/ResgistroScreen";
+import AuthMiddleware from "./Middlewares/auth_middleware";
 
 export const App =() =>{
   return (
     <Routes>
+      <Route element={<AuthMiddleware/>}>
+
       <Route path="/" element= {<HomeScreen/>}/>
+
+      </Route>
       <Route path="/login" element= {<LoginScreen/>}/>
       <Route path="/registrarse" element= {<RegistroScreen/>}/>
     </Routes>
