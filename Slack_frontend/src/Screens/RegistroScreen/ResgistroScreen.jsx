@@ -2,6 +2,7 @@ import React from "react";
 import useForm from "../../hooks/useForm";
 import useRequest from "../../hooks/useRequest";
 import { registro } from "../../services/auth.services";
+import "./RegistroScreen.css";
 
 function RegistroScreen(){
     const initial_state= {nombre: '',email:'', password:''}
@@ -15,41 +16,46 @@ function RegistroScreen(){
         )
     }
     return(
-        <div>
-            <h1>
-                Registrate
-            </h1>
-            <p>Tenes que crearte una cuenta para entrar en nuestra página
-            </p>
-            <form onSubmit={handleSubmit}>
-                <div>
-                    <label htmlFor="name">Nombre</label>
-                    <input type="name" id="name" name="name" value={formState.name} 
-                    onChange={handleChangeInput}/>
-                </div>
-                <div>
-                    <label htmlFor="email">Email</label>
-                    <input type="email" id="email" name="email" value={formState.email} 
-                    onChange={handleChangeInput}/>
-                </div>
-                <div>
-                    <label htmlFor="password">Contraseña</label>
-                    <input type="password" id="password" name="password" value={formState.password}
-                    onChange={handleChangeInput}/>
-                </div>
+        <div className="registro-contenedor">
+            <div className="registro-tarjeta">
+                <h1 className="registro-titulo">
+                    Registrate
+                </h1>
+                <p className="registro-subtitulo">Tenes que crearte una cuenta para entrar en nuestra página
+                </p>
+                <form onSubmit={handleSubmit} className="registro-form">
+                    <div className="registro-campo">
+                        <label htmlFor="name" className="registro-label">Nombre</label>
+                        <input type="name" id="name" name="name" value={formState.name} 
+                        onChange={handleChangeInput} className="registro-input"/>
+                    </div>
+                    <div className="registro-campo">
+                        <label htmlFor="email" className="registro-label">Email</label>
+                        <input type="email" id="email" name="email" value={formState.email} 
+                        onChange={handleChangeInput} className="registro-input"/>
+                    </div>
+                    <div className="registro-campo">
+                        <label htmlFor="password" className="registro-label">Contraseña</label>
+                        <input type="password" id="password" name="password" value={formState.password}
+                        onChange={handleChangeInput} className="registro-input"/>
+                    </div>
 
-                {
-                    error && !loading && <span style={{color:'red'}}>ERROR: {error} </span>
-                }
-                {
-                    loading
-                    ? <button type="submit" disabled={true}>Cargando...</button>
-                    : <button type="submit">Registrate</button>
-                }
-                {
-                    response && !loading && <span style={{color:'greenyellow'}}> Te registraste correctamente</span>
-                }
-            </form>
+                    {
+                        error && !loading && <span style={{color:'red'}}>ERROR: {error} </span>
+                    }
+                    {
+                        loading
+                        ? <button type="submit" disabled={true} className="registro-boton">Cargando...</button>
+                        : <button type="submit" className="registro-boton">Registrate</button>
+                    }
+                    {
+                        response && !loading && <span style={{color:'greenyellow'}}> Te registraste correctamente</span>
+                    }
+                </form>
+                <p className="registro-link">
+                    ¿Ya tenés cuenta? <a href="/login">Ingresá aquí</a>
+                </p>
+            </div>
         </div>
     )
 }
