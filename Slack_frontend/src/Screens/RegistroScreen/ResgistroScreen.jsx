@@ -41,7 +41,7 @@ function RegistroScreen(){
                     </div>
 
                     {
-                        error && !loading && <span style={{color:'red'}}>ERROR: {error} </span>
+                        error && !loading && <span className="registro-mensaje-error">ERROR: {error} </span>
                     }
                     {
                         loading
@@ -49,7 +49,7 @@ function RegistroScreen(){
                         : <button type="submit" className="registro-boton">Registrate</button>
                     }
                     {
-                        response && !loading && <span style={{color:'greenyellow'}}> Te registraste correctamente</span>
+                        response && !loading && <span className="registro-mensaje-exito"> Te registraste correctamente</span>
                     }
                 </form>
                 <p className="registro-link">

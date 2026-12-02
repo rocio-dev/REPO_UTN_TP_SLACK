@@ -135,3 +135,15 @@
 .registro-link a:hover {
   text-decoration: underline;
 }
+
+.registro-mensaje-error {
+  color: var(--error);
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}
+
+.registro-mensaje-exito {
+  color: var(--success);
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}

@@ -3,6 +3,7 @@ import useForm from "../../hooks/useForm";
 import { login } from "../../services/auth.services";
 import useRequest from "../../hooks/useRequest";
 import {useNavigate} from "react-router"
+import "./LoginScreen.css"
 
 function LoginScreen(){
 
@@ -31,42 +32,47 @@ function LoginScreen(){
 
     
     return(
-        <div>
-            <h1>
-                Inicia tu sesión
-            </h1>
-            <p>
-                Pone tu email y contraseña de tu cuenta para iniciar sesión
-            </p>
+        <div className="login-contenedor">
+            <div className="login-tarjeta">
+                <h1 className="login-titulo">
+                    Inicia tu sesión
+                </h1>
+                <p className="login-subtitulo">
+                    Pone tu email y contraseña de tu cuenta para iniciar sesión
+                </p>
 
-            <form onSubmit={handleSubmit}>
-                <div>
+                <form onSubmit={handleSubmit} className="login-form">
+                    <div className="login-campo">
 
-                    <label htmlFor="email">Email</label>
-                    <input type="email" id="email" name="email" value={formState.email} 
-                    onChange={handleChangeInput}/>
+                        <label htmlFor="email" className="login-label">Email</label>
+                        <input type="email" id="email" name="email" value={formState.email} 
+                        onChange={handleChangeInput} className="login-input"/>
 
-                </div>
-                <div>
+                    </div>
+                    <div className="login-campo">
 
-                    <label htmlFor="password">Contraseña</label>
-                    <input type="password" id="password" name="password" value={formState.password}
-                    onChange={handleChangeInput}/>
+                        <label htmlFor="password" className="login-label">Contraseña</label>
+                        <input type="password" id="password" name="password" value={formState.password}
+                        onChange={handleChangeInput} className="login-input"/>
 
-                </div>
+                    </div>
 
-                {
-                    error && !loading && <span style={{color:'red'}}>ERROR: {error} </span>
-                }
-                {
-                    loading
-                    ? <button type="submit" disabled={true}>Cargando...</button>
-                    : <button type="submit">Iniciar sesión</button>
-                }
-                {
-                    response && !loading && <span style={{color:'greenyellow'}}> Inicio de sesion exitosa</span>
-                }
-            </form>
+                    {
+                        error && !loading && <span className="login-mensaje-error">ERROR: {error} </span>
+                    }
+                    {
+                        loading
+                        ? <button type="submit" disabled={true} className="login-boton">Cargando...</button>
+                        : <button type="submit" className="login-boton">Iniciar sesión</button>
+                    }
+                    {
+                        response && !loading && <span className="login-mensaje-exito"> Inicio de sesion exitosa</span>
+                    }
+                </form>
+                <p className="login-link">
+                    ¿No tenés cuenta? <a href="/registrarse">Regístrate aquí</a>
+                </p>
+            </div>
         </div>
     )
     }
