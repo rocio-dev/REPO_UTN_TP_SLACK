@@ -1,7 +1,7 @@
 import React from "react";
 import useForm from "../../hooks/useForm";
 import useRequest from "../../hooks/useRequest";
-import { registro } from "../../auth.services";
+import { registro } from "../../services/auth.services";
 
 function RegistroScreen(){
     const initial_state= {nombre: '',email:'', password:''}

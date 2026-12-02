@@ -1,13 +1,15 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import useForm from "../../hooks/useForm";
-import { login } from "../../auth.services";
+import { login } from "../../services/auth.services";
 import useRequest from "../../hooks/useRequest";
+import {useNavigate} from "react-router"
 
 function LoginScreen(){
 
     const initial_state= {email: '', password: ''}
     const {formState, handleChangeInput}= useForm(initial_state)
     const {loading,response,error, sendRequest}= useRequest()
+    const navigate= useNavigate()
 
     async function handleSubmit(event){
         event.preventDefault()
@@ -15,9 +17,16 @@ function LoginScreen(){
             async ()=> login(formState.email, formState.password)
         )
         console.log('Un usuario intenta logearse', formState)
-
-
     }
+    useEffect(
+        ()=>{
+            if(response && response.data){
+                localStorage.setItem('auth_token', response.data.auth_token)
+                navigate('/')
+            }
+        },
+        [response]
+    )
     
 
     
