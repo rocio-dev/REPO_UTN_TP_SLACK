@@ -11,6 +11,7 @@ async function sendRequest(resquestFn) {
         setLoading(true)
         const response= await resquestFn()
         setResponse(response)
+        setError(null)
     }
     catch(error){
         setResponse(null)

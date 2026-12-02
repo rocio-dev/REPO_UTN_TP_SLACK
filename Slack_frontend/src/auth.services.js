@@ -27,3 +27,27 @@ export async function login(email, password) {
         return respuesta_body
 
 }
+
+export async function registro(name, email, password) {
+    const respuesta_http= await fetch('http://localhost:8080/api/auth/registro',
+        {
+            method:'POST',
+            headers:{
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                nombre:name,
+                email:email,
+                contraseña:password
+            })
+        }
+    )
+    const respuesta_body= await respuesta_http.json()
+
+        
+        if(!respuesta_body.ok){
+            throw new Error(respuesta_body.message)
+        }
+
+        return respuesta_body
+}
