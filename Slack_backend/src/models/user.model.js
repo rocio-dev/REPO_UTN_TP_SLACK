@@ -28,6 +28,16 @@ const usuarioSchema= new mongoose.Schema(
         email_verificado:{
             type:Boolean,
             defualt:false
+        },
+
+        reset_token:{
+            type:String,
+            default:null
+        },
+
+        reset_token_expira:{
+            type:Date,
+            default:null
         }
     }
 )

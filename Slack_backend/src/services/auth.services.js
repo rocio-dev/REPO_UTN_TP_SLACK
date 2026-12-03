@@ -15,11 +15,29 @@ import mailer_transporter from "../config/mailer.config.js";
 import ENVIRONMENT from "../config/environment.config.js";
 import {
   plantillaVerificacionRegistro,
-  plantillaVerificacionResend
+  plantillaVerificacionResend,
+  plantillaResetContraseña
 } from "../utils/email-templates/index.js";
 
 const generarTokenVerificacion = (email) =>
   jwt.sign({ email }, ENVIRONMENT.JWT_SECRET_KEY, { expiresIn: "7d" });
+
+const generarTokenReset = (email) =>
+  jwt.sign({ email }, ENVIRONMENT.JWT_SECRET_KEY, { expiresIn: "1h" });
+
+const enviarCorreoResetContraseña = async (email, token) => {
+  const html = plantillaResetContraseña({
+    urlFrontend: ENVIRONMENT.URL_FRONTEND,
+    token
+  });
+
+  await mailer_transporter.sendMail({
+    to: email,
+    from: ENVIRONMENT.GMAIL_USER,
+    subject: "Restablece tu contraseña",
+    html
+  });
+};
 
 const enviarCorreoVerificacion = async (email, token, tipo = "registro") => {
   const html =
@@ -174,5 +192,93 @@ export async function resendVerificarEmail({ email }) {
     ok: true,
     status: 200,
     message: "Se enviara un mail con los pasos para verificar en caso de que esta cuenta exista"
+  };
+}
+
+/**
+ * Solicita el restablecimiento de contraseña.
+ * Si el usuario existe y esta activo, se genera un token de un solo uso,
+ * se guarda en el usuario junto con su fecha de expiracion y se envia un
+ * correo con el enlace para restablecer la contraseña.
+ * Siempre responde con exito generico para no revelar si el email existe.
+ */
+export async function solicitarResetContraseña({ email }) {
+  if (!email || typeof email !== "string") {
+    throw new ServerError("El email es requerido", 400);
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    throw new ServerError("Email es incorrecto", 400);
+  }
+
+  const usuario_encontrado = await usuario_repository.BuscarUsuarioporEmail(email);
+
+  // Solo enviamos el mail si el usuario existe y esta activo.
+  // Nunca revelamos si el email esta registrado o no.
+  if (usuario_encontrado && usuario_encontrado.activo) {
+    const token_reset = generarTokenReset(email);
+    const expiracion = new Date(Date.now() + 60 * 60 * 1000); // 1 hora
+
+    await usuario_repository.actualizarX_ID(usuario_encontrado._id, {
+      reset_token: token_reset,
+      reset_token_expira: expiracion
+    });
+
+    await enviarCorreoResetContraseña(email, token_reset);
+  }
+
+  return {
+    ok: true,
+    status: 200,
+    message: "Si la cuenta existe y esta activa, recibiras un correo con el enlace para restablecer tu contraseña"
+  };
+}
+
+/**
+ * Restablece la contraseña de un usuario a partir de su token de reset.
+ * Valida que el token sea valido, pertenezca al usuario y no haya expirado.
+ */
+export async function resetearContraseña({ token, nuevaContraseña }) {
+  if (!token || !nuevaContraseña) {
+    throw new ServerError("El token y la nueva contraseña son requeridos", 400);
+  }
+
+  if (typeof nuevaContraseña !== "string" || nuevaContraseña.length < 6) {
+    throw new ServerError("La contraseña debe tener al menos 6 caracteres", 400);
+  }
+
+  const { email } = jwt.verify(token, ENVIRONMENT.JWT_SECRET_KEY);
+
+  const usuario_encontrado = await usuario_repository.BuscarUsuarioporEmail(email);
+  if (!usuario_encontrado) {
+    throw new ServerError("Usuario no encontrado", 404);
+  }
+
+  if (
+    !usuario_encontrado.reset_token ||
+    usuario_encontrado.reset_token !== token
+  ) {
+    throw new ServerError("Token invalido o ya utilizado", 400);
+  }
+
+  if (
+    !usuario_encontrado.reset_token_expira ||
+    new Date(usuario_encontrado.reset_token_expira) < new Date()
+  ) {
+    throw new ServerError("El token ha expirado. Solicita un nuevo restablecimiento", 400);
+  }
+
+  const contraseña_hash = await incriptacion_contraseña(nuevaContraseña);
+
+  await usuario_repository.actualizarX_ID(usuario_encontrado._id, {
+    contraseña: contraseña_hash,
+    reset_token: null,
+    reset_token_expira: null
+  });
+
+  return {
+    ok: true,
+    status: 200,
+    message: "Contraseña restablecida exitosamente. Ya puedes iniciar sesion con tu nueva contraseña"
   };
 }

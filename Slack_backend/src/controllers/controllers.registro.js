@@ -4,6 +4,10 @@ import { comprobar_hash, incriptacion_contraseña } from "../utils/bcrypt.utils.
 import jwt from "jsonwebtoken";
 import mailer_transporter from "../config/mailer.config.js";
 import ENVIRONMENT from "../config/environment.config.js";
+import {
+  solicitarResetContraseña as solicitarResetContraseña_service,
+  resetearContraseña as resetearContraseña_service
+} from "../services/auth.services.js";
 
 export async function registrarse (request, response) {
 
@@ -292,5 +296,29 @@ export async function resendVerificarEmail(request, response){
         ok: true,
         status: 200,
         message:"Se enviara un mail con los pasos para verificar en caso de que esta cuenta exista"
+    })
+}
+
+export async function solicitarResetContraseña(request, response){
+    const {email}= request.body
+
+    await solicitarResetContraseña_service({email})
+
+    return response.status(200).send({
+        ok: true,
+        status: 200,
+        message:"Si la cuenta existe y esta activa, recibiras un correo con el enlace para restablecer tu contraseña"
+    })
+}
+
+export async function resetearContraseña(request, response){
+    const {token, nuevaContraseña}= request.body
+
+    await resetearContraseña_service({token, nuevaContraseña})
+
+    return response.status(200).send({
+        ok: true,
+        status: 200,
+        message:"Contraseña restablecida exitosamente. Ya puedes iniciar sesion con tu nueva contraseña"
     })
 }

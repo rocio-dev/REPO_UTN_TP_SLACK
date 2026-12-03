@@ -101,6 +101,9 @@ function LoginScreen(){
                 <p className="login-link">
                     ¿No recibiste el correo de verificación? <a href="/resend-verificar-email">Reenviar correo</a>
                 </p>
+                <p className="login-link">
+                    ¿Olvidaste tu contraseña? <a href="/forgot-password">Restablecerla aquí</a>
+                </p>
             </div>
         </div>
     )
