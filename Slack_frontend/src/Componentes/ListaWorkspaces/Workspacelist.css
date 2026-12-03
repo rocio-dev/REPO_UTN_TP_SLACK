@@ -1,0 +1,94 @@
+.workspace-list-loading {
+  padding: 2rem;
+  text-align: center;
+  color: #6b7280;
+}
+
+.workspace-list-error {
+  padding: 2rem;
+  text-align: center;
+}
+
+.workspace-list-error-text {
+  color: red;
+  margin-bottom: 0.5rem;
+}
+
+.workspace-list-reload-btn {
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.workspace-list-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #ffffff;
+  text-align: left;
+}
+
+.workspace-list-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.workspace-list-header-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.workspace-list-header-title {
+  font-weight: 600;
+  font-size: 14px;
+  color: #481A54;
+}
+
+.workspace-list-header-subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.workspace-list-body {
+  padding: 8px 0;
+}
+
+.workspace-list-empty {
+  padding: 16px 20px;
+  text-align: center;
+  color: #6b7280;
+}
+
+.workspace-list-empty-text {
+  margin-bottom: 1rem;
+}
+
+.workspace-list-create-primary {
+  padding: 8px 16px;
+  cursor: pointer;
+  background: #481A54;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.workspace-list-footer {
+  padding: 12px 20px;
+  border-top: 1px solid #e5e7eb;
+  background: #f9fafb;
+}
+
+.workspace-list-create-link {
+  width: 100%;
+  padding: 8px 16px;
+  cursor: pointer;
+  background: transparent;
+  color: #481A54;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+}

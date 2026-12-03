@@ -1,6 +1,9 @@
 import React from "react";
 import { Route, Routes } from "react-router";
 import HomeScreen from "./Screens/HomeScreen/HomeScreen";
+import CrearEspacioTrabajoScreen from "./Screens/CrearEspacioTrabajoScreen/CrearEspacioTrabajoScreen";
+import WorkspaceScreen from "./Screens/WorkspaceScreen/WorkspaceScreen";
+import { WorkspaceContextProvider } from "./context/WorkspaceContext";
 import LoginScreen from "./Screens/LoginScreen/LoginScreen";
 import RegistroScreen from "./Screens/RegistroScreen/ResgistroScreen";
 import VerifyEmailScreen from "./Screens/VerifyEmailScreen/VerifyEmailScreen";
@@ -15,6 +18,10 @@ export const App =() =>{
       <Route element={<AuthMiddleware/>}>
 
       <Route path="/" element= {<HomeScreen/>}/>
+      <Route path="/crear-ET" element= {<CrearEspacioTrabajoScreen/>}/>
+      <Route path="/workspace/:workspace_id" element={<WorkspaceContextProvider />}>
+        <Route index element={<WorkspaceScreen />} />
+      </Route>
 
       </Route>
       <Route path="/login" element= {<LoginScreen/>}/>

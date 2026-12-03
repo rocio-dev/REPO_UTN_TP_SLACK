@@ -1,0 +1,96 @@
+.workspace-item {
+  display: block;
+  text-decoration: none;
+  padding: 10px 16px;
+  border-bottom: 1px solid #f3f4f6;
+  cursor: pointer;
+  background: transparent;
+  transition: background 0.1s;
+}
+
+.workspace-item:hover {
+  background: #f3f4f6;
+}
+
+.workspace-item-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.workspace-item-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #f3f4f6;
+}
+
+.workspace-item-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.workspace-item-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+}
+
+.workspace-item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.workspace-item-name {
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.25;
+  color: #111827;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workspace-item-chevron {
+  flex-shrink: 0;
+}
+
+.workspace-item-members {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.2;
+  color: #6b7280;
+}
+
+.workspace-item-avatars {
+  display: flex;
+  margin-top: 4px;
+}
+
+.workspace-item-member-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px #e5e7eb;
+  flex-shrink: 0;
+}
+
+.workspace-item-member-extra {
+  background: #e5e7eb;
+  color: #6b7280;
+}

@@ -1,0 +1,16 @@
+.home-container {
+  padding: 1.5rem 2rem;
+  text-align: center;
+}
+
+.home-title {
+  margin: 0 0 1rem;
+  font-size: 28px;
+  font-weight: 700;
+  color: #481A54;
+}
+
+.home-list-wrapper {
+  max-width: 720px;
+  margin: 0 auto;
+}

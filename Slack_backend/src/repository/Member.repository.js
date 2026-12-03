@@ -85,6 +85,21 @@ class MemberRepository {
         return await Miembro.findOne({id_usuario:user_id,id_espacio_trabajo:workspace_id})
     }
 
+    async obtenerMiembrosPorEspacioTrabajo(workspace_id) {
+        const resultado = await Miembro.find({ id_espacio_trabajo: workspace_id, activo: true })
+            .populate('id_usuario', 'nombre email')
+            .lean();
+
+        return resultado.map(m => ({
+            miembro_id: m._id,
+            usuario_id: m.id_usuario._id,
+            nombre: m.id_usuario.nombre,
+            email: m.id_usuario.email,
+            rol: m.rol,
+            activo: m.activo
+        }));
+    }
+
     async eliminarMiembroPorEspacioTrabajo(workspace_id){
         return await Miembro.deleteMany({id_espacio_trabajo:workspace_id})
     }

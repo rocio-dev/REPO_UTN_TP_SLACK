@@ -21,7 +21,7 @@ class WorkspaceRepository {
 
     async buscarTodoslosEspaciosTrabajos(id_usuario) {
         const resultado = await Miembro
-        .find({ id_usuario: id_usuario })
+        .find({ id_usuario: id_usuario, activo: true })
         .select('rol fecha_creacion id_espacio_trabajo')
         .populate(
                 'id_espacio_trabajo',
@@ -36,6 +36,7 @@ class WorkspaceRepository {
                     member_rol:membresia.rol,
                     workspace_id: membresia.id_espacio_trabajo._id,
                     workspace_nombre:membresia.id_espacio_trabajo.nombre,
+                    workspace_descripcion:membresia.id_espacio_trabajo.descripcion,
                     workspace_fecha_de_creacion:membresia.id_espacio_trabajo.fecha_de_creacion
                 }
             }

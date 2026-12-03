@@ -1,54 +1,92 @@
-import { Link } from "react-router";
+import { useNavigate } from "react-router";
 import useWorkspaceList from "../../hooks/useWorkspaceList";
+import WorkspaceItem from "./WorkspaceItem";
+import "./Workspacelist.css";
 
-export default function Workspacelist(){
+export default function Workspacelist() {
+  const navigate = useNavigate();
 
-    const {
-        workspaces_loading,
-        workspaces_error,
-        workspaces_response,
-        recargarEspaciosTrabajo
-    }= useWorkspaceList()
+  const {
+    workspaces_loading,
+    workspaces_error,
+    workspaces_response,
+    recargarEspaciosTrabajo
+  } = useWorkspaceList();
 
-    const espacios = workspaces_response?.data?.Membresias ?? [];
+  const workspaces = workspaces_response?.data?.Workspaces ?? [];
 
+  if (workspaces_loading) {
+    return (
+      <div className="workspace-list-loading">
+        Cargando espacios de trabajo...
+      </div>
+    );
+  }
 
-    if (workspaces_loading) {
-        return <p>Cargando...</p>;
-    }
+  if (workspaces_error) {
+    return (
+      <div className="workspace-list-error">
+        <p className="workspace-list-error-text">ERROR: {workspaces_error}</p>
+        <button onClick={recargarEspaciosTrabajo} className="workspace-list-reload-btn">
+          Recargar
+        </button>
+      </div>
+    );
+  }
 
-    else if (workspaces_error) {
-        return (
-            <div>
-                <p style={{ color: "red" }}>ERROR: {workspaces_error}</p>
-                <button onClick={recargarEspaciosTrabajo}>Recargar</button>
-            </div>
-        );
-    } 
-    
-    else if (!workspaces_response) {
-        return <button onClick={recargarEspaciosTrabajo}>Recargar</button>;
-    } 
-    
-    else if (espacios.length === 0) {
-        return (
-            <div>
-                <p>Todavía no tenés ningún espacio de trabajo</p>
-                <button>Crear espacio de trabajo</button>
-            </div>
-        );
-    } else {
-        return (
-            <div>
-                {espacios.map((membresia) => (
-                    <div key={membresia.member_id}>
-                        <Link to={`/workspaces/${membresia.workspace_id}`}>
-                            {membresia.workspace_nombre}
-                        </Link>
-                    </div>
-                ))}
-            </div>
-        );
-    }
+  if (!workspaces_response) {
+    return (
+      <div className="workspace-list-error">
+        <button onClick={recargarEspaciosTrabajo} className="workspace-list-reload-btn">
+          Recargar
+        </button>
+      </div>
+    );
+  }
 
+  return (
+    <div className="workspace-list-card">
+      <div className="workspace-list-header">
+        <div className="workspace-list-header-top">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111827" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+          </svg>
+          <span className="workspace-list-header-title">Espacios de trabajo</span>
+        </div>
+        <p className="workspace-list-header-subtitle">Lista para comenzar</p>
+      </div>
+
+      <div className="workspace-list-body">
+        {workspaces.length === 0 ? (
+          <div className="workspace-list-empty">
+            <p className="workspace-list-empty-text">Todavía no tenés ningún espacio de trabajo</p>
+            <button
+              onClick={() => navigate("/crear-ET")}
+              className="workspace-list-create-primary"
+            >
+              Crear un nuevo espacio de trabajo
+            </button>
+          </div>
+        ) : (
+          workspaces.map((espacio) => (
+            <WorkspaceItem key={espacio.workspace_id} espacio={espacio} />
+          ))
+        )}
+      </div>
+
+      {workspaces.length > 0 && (
+        <div className="workspace-list-footer">
+          <button
+            onClick={() => navigate("/crear-ET")}
+            className="workspace-list-create-link"
+          >
+            Crear un nuevo espacio de trabajo
+          </button>
+        </div>
+      )}
+    </div>
+  );
 }
