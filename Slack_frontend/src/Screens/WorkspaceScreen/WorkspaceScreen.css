@@ -113,10 +113,15 @@
   background: #f3f4f6;
   color: var(--text);
   border: 1px solid var(--border);
+  gap: 4px;
 }
 
 .workspace-btn-members-toggle:hover {
   background: #e5e7eb;
+}
+
+.workspace-btn-label-mobile {
+  display: none;
 }
 
 .workspace-body {
@@ -342,39 +347,62 @@
 
 @media (max-width: 768px) {
   .workspace-header {
-    flex-wrap: wrap;
-    padding: 10px 12px;
+    flex-wrap: nowrap;
+    padding: 8px 10px;
     gap: 8px;
   }
 
   .workspace-header-left {
-    width: 100%;
-    gap: 10px;
+    flex: 1;
+    min-width: 0;
+    gap: 8px;
   }
 
   .workspace-back-btn {
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
   }
 
   .workspace-header-title {
-    font-size: 17px;
+    font-size: 16px;
+  }
+
+  .workspace-header-description {
+    font-size: 11px;
   }
 
   .workspace-header-actions {
-    width: 100%;
-    flex-wrap: wrap;
+    flex-shrink: 0;
     gap: 6px;
   }
 
-  .workspace-btn {
-    padding: 6px 10px;
-    font-size: 12px;
+  .workspace-btn-label-desktop {
+    display: none;
+  }
+
+  .workspace-btn-label-mobile {
+    display: inline;
+  }
+
+  .workspace-btn-rename,
+  .workspace-btn-delete {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
   }
 
   .workspace-btn-members-toggle {
+    height: 32px;
+    padding: 0 8px;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    font-size: 12px;
   }
 
   .workspace-sidebar-backdrop {

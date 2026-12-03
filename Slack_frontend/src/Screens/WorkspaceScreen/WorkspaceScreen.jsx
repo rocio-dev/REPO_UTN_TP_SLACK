@@ -113,8 +113,25 @@ function WorkspaceScreen() {
             className="workspace-btn workspace-btn-members-toggle"
             onClick={() => setMembersDrawerOpen((prev) => !prev)}
             aria-label="Ver miembros y perfil"
+            title="Ver miembros y perfil"
           >
-            Miembros ({members.length})
+            <svg
+              className="workspace-btn-members-icon"
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            <span className="workspace-btn-members-count">{members.length}</span>
           </button>
           {(canRename || canDelete) && workspace && (
             <>
@@ -123,8 +140,11 @@ function WorkspaceScreen() {
                   type="button"
                   className="workspace-btn workspace-btn-rename"
                   onClick={() => setRenameModalOpen(true)}
+                  aria-label="Renombrar espacio"
+                  title="Renombrar espacio"
                 >
-                  Renombrar espacio
+                  <span className="workspace-btn-label-desktop">Renombrar espacio</span>
+                  <span className="workspace-btn-label-mobile">R</span>
                 </button>
               )}
               {canDelete && (
@@ -132,8 +152,11 @@ function WorkspaceScreen() {
                   type="button"
                   className="workspace-btn workspace-btn-delete"
                   onClick={() => setDeleteModalOpen(true)}
+                  aria-label="Eliminar espacio"
+                  title="Eliminar espacio"
                 >
-                  Eliminar espacio
+                  <span className="workspace-btn-label-desktop">Eliminar espacio</span>
+                  <span className="workspace-btn-label-mobile">X</span>
                 </button>
               )}
             </>
