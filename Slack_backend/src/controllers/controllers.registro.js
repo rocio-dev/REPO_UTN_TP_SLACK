@@ -69,7 +69,7 @@ export async function registrarse (request, response) {
         <table role="presentation" width="100%" max-width="600" cellspacing="0" cellpadding="0" border="0" style="background:#ffffff; border-radius:12px; overflow:hidden; box-shadow:0 4px 6px -1px rgba(0,0,0,0.1);">
           <tr>
             <td align="center" style="padding:40px 32px 32px; background:linear-gradient(135deg,#481A54,#6d28d9);">
-              <h1 style="color:#ffffff; margin:0; font-size:28px; font-weight:700; letter-spacing:-0.5px;">Slack Clone</h1>
+              <h1 style="color:#ffffff; margin:0; font-size:28px; font-weight:700; letter-spacing:-0.5px;">Slack</h1>
               <p style="color:#e9d5f3; margin:8px 0 0; font-size:16px; font-weight:400;">Verifica tu cuenta</p>
             </td>
           </tr>
