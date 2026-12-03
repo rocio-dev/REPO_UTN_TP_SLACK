@@ -1,20 +1,45 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import useForm from "../../hooks/useForm";
 import useRequest from "../../hooks/useRequest";
 import { registro } from "../../services/auth.services";
 import { useNavigate } from "react-router";
 import "./RegistroScreen.css";
+import Modal from "../../Componentes/Modal/Modal";
 
 function RegistroScreen(){
     const initial_state= {nombre: '',email:'', password:''}
     const {formState, handleChangeInput}= useForm(initial_state)
     const {loading,response,error, sendRequest}= useRequest()
+    const navigate= useNavigate()
+    const [modalOpen, setModalOpen] = useState(false)
+    const [modalType, setModalType] = useState("info")
+    const [modalTitle, setModalTitle] = useState("")
+    const [modalMessage, setModalMessage] = useState("")
 
     async function handleSubmit(event){
             event.preventDefault()
             sendRequest(
                 async ()=> registro(formState.name, formState.email, formState.password)
         )
+    }
+
+    useEffect(() => {
+        if (error && !loading) {
+            setModalTitle("Error")
+            setModalMessage(error)
+            setModalType("error")
+            setModalOpen(true)
+        }
+        if (response && !loading) {
+            setModalTitle("Éxito")
+            setModalMessage("Te registraste correctamente. Revisa tu email para verificar tu cuenta")
+            setModalType("success")
+            setModalOpen(true)
+        }
+    }, [response, error, loading])
+
+    function handleModalClose(){
+        setModalOpen(false)
     }
 
     return(
@@ -44,17 +69,20 @@ function RegistroScreen(){
                     </div>
 
                     {
-                        error && !loading && <span className="registro-mensaje-error">ERROR: {error} </span>
-                    }
-                    {
                         loading
                         ? <button type="submit" disabled={true} className="registro-boton">Cargando...</button>
                         : <button type="submit" className="registro-boton">Registrate</button>
                     }
-                    {
-                        response && !loading && <span className="registro-mensaje-exito"> Te registraste correctamente. Revisa tu email para verificar tu cuenta</span>
-                    }
                 </form>
+
+                <Modal
+                    open={modalOpen}
+                    onClose={handleModalClose}
+                    title={modalTitle}
+                    message={modalMessage}
+                    type={modalType}
+                />
+
                 <p className="registro-link">
                     ¿Ya tenés cuenta? <a href="/login">Ingresá aquí</a>
                 </p>

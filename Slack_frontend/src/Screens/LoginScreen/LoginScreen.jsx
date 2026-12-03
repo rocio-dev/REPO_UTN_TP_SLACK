@@ -4,6 +4,7 @@ import { login } from "../../services/auth.services";
 import useRequest from "../../hooks/useRequest";
 import {useNavigate} from "react-router"
 import "./LoginScreen.css"
+import Modal from "../../Componentes/Modal/Modal";
 
 function LoginScreen(){
 
@@ -11,6 +12,10 @@ function LoginScreen(){
     const {formState, handleChangeInput}= useForm(initial_state)
     const {loading,response,error, sendRequest}= useRequest()
     const navigate= useNavigate()
+    const [modalOpen, setModalOpen] = useState(false)
+    const [modalType, setModalType] = useState("info")
+    const [modalTitle, setModalTitle] = useState("")
+    const [modalMessage, setModalMessage] = useState("")
 
     async function handleSubmit(event){
         event.preventDefault()
@@ -29,8 +34,25 @@ function LoginScreen(){
         [response]
     )
     
+    useEffect(() => {
+        if (error && !loading) {
+            setModalTitle("Error")
+            setModalMessage(error)
+            setModalType("error")
+            setModalOpen(true)
+        }
+        if (response && !loading) {
+            setModalTitle("Éxito")
+            setModalMessage("Inicio de sesión exitoso")
+            setModalType("success")
+            setModalOpen(true)
+        }
+    }, [response, error, loading])
 
-    
+    function handleModalClose(){
+        setModalOpen(false)
+    }
+
     return(
         <div className="login-contenedor">
             <div className="login-tarjeta">
@@ -59,23 +81,29 @@ function LoginScreen(){
                     </div>
 
                     {
-                        error && !loading && <span className="login-mensaje-error">ERROR: {error} </span>
-                    }
-                    {
                         loading
                         ? <button type="submit" disabled={true} className="login-boton">Cargando...</button>
                         : <button type="submit" className="login-boton">Iniciar sesión</button>
                     }
-                    {
-                        response && !loading && <span className="login-mensaje-exito"> Inicio de sesion exitosa</span>
-                    }
                 </form>
+
+                <Modal
+                    open={modalOpen}
+                    onClose={handleModalClose}
+                    title={modalTitle}
+                    message={modalMessage}
+                    type={modalType}
+                />
+
                 <p className="login-link">
                     ¿No tenés cuenta? <a href="/registrarse">Regístrate aquí</a>
+                </p>
+                <p className="login-link">
+                    ¿No recibiste el correo de verificación? <a href="/resend-verificar-email">Reenviar correo</a>
                 </p>
             </div>
         </div>
     )
-    }
+}
 
 export default LoginScreen

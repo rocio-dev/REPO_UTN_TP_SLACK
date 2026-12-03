@@ -1,0 +1,83 @@
+/* Barra que aparece justo debajo del formulario / input */
+.modal-box {
+    position: relative;
+    width: auto;
+    max-width: 420px;
+    margin: 1rem auto 0 auto;
+    border-radius: 0.75rem;
+    box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.08);
+    padding: 0.9rem 1rem;
+    box-sizing: border-box;
+    animation: slideDown 0.3s ease-out;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+}
+
+/* Botón de cerrar arriba a la derecha */
+.modal-close {
+    position: absolute;
+    top: 0.45rem;
+    right: 0.55rem;
+    background: transparent;
+    border: none;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0.2rem;
+    color: #6b7280;
+    border-radius: 0.5rem;
+    flex-shrink: 0;
+}
+
+.modal-close:hover {
+    background: rgba(0, 0, 0, 0.08);
+    color: #111827;
+}
+
+/* Icono (✅ / ⚠️ / ℹ️) */
+.modal-icon {
+    font-size: 1.4rem;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Texto: título y mensaje */
+.modal-content {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex: 1;
+    min-width: 0;
+}
+
+.modal-title {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.modal-separator {
+    opacity: 0.5;
+}
+
+.modal-message {
+    margin: 0;
+    color: inherit;
+    opacity: 0.95;
+    font-size: 0.9rem;
+    white-space: normal;
+    word-break: break-word;
+    line-height: 1.45;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+}

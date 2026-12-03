@@ -9,12 +9,15 @@
 
 .verify-email-tarjeta {
     background: white;
-    padding: 40px 32px;
-    border-radius: 12px;
-    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    padding: 40px 32px 32px;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.06);
+    border: 1px solid #f3f4f6;
     text-align: center;
     width: 100%;
-    max-width: 400px;
+    max-width: 420px;
+    position: relative;
+    overflow: visible;
 }
 
 .verify-email-logo {
@@ -75,4 +78,47 @@
 
 .verify-email-link a:hover {
     text-decoration: underline;
+}
+
+/* Botón de reenviar correo dentro de la tarjeta */
+.verify-email-boton-reenviar {
+    margin-top: 18px;
+    background: #f3f4f6;
+    color: #481A54;
+    border: 1px solid #e5e7eb;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.verify-email-boton-reenviar:hover:not(:disabled) {
+    background: #e5e7eb;
+    border-color: #481A54;
+}
+
+.verify-email-boton-reenviar:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Alerta (modal) integrada dentro de la tarjeta de verificación */
+.verify-email-tarjeta .modal-box {
+    max-width: 100%;
+    width: auto;
+    margin: 1.5rem 0 0 0;
+    border-radius: 10px;
+    border: 1px solid;
+    box-sizing: border-box;
+}
+
+.verify-email-tarjeta .modal-box {
+    animation: slideUp 0.35s ease-out;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
 }

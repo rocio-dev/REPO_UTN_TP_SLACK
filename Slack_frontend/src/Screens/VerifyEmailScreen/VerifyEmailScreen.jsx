@@ -1,7 +1,8 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { useSearchParams, useNavigate } from "react-router";
-import { verificarEmail } from "../../services/auth.services";
+import { verificarEmail, resendVerificarEmail } from "../../services/auth.services";
 import useRequest from "../../hooks/useRequest";
+import Modal from "../../Componentes/Modal/Modal";
 import "./VerifyEmailScreen.css";
 
 function VerifyEmailScreen(){
@@ -9,6 +10,15 @@ function VerifyEmailScreen(){
     const token = searchParams.get('token_email_verificado');
     const {loading, response, error, sendRequest}= useRequest();
     const navigate= useNavigate();
+    const [modalOpen, setModalOpen] = useState(false);
+    const [modalType, setModalType] = useState("info");
+    const [modalTitle, setModalTitle] = useState("");
+    const [modalMessage, setModalMessage] = useState("");
+    const [resendLoading, setResendLoading] = useState(false);
+
+    const emailDelToken = token ? (() => {
+        try { return JSON.parse(atob(token.split('.')[1])).email; } catch { return null; }
+    })() : null;
 
     useEffect(
         ()=>{
@@ -25,14 +35,51 @@ function VerifyEmailScreen(){
         [token]
     );
 
-    useEffect(
-        ()=>{
-            if(response && response.ok){
-                navigate('/login');
+    useEffect(() => {
+        if (response && response.ok) {
+            setModalTitle("Cuenta verificada")
+            setModalMessage("Tu correo se verificó correctamente.")
+            setModalType("success")
+            setModalOpen(true)
+        }
+        if (error && !loading) {
+            const yaVerificado = String(error).toLowerCase().includes("verificado")
+            if (yaVerificado) {
+                navigate("/login")
+                return
             }
-        },
-        [response, navigate]
-    );
+            setModalTitle("Error")
+            setModalMessage(error)
+            setModalType("error")
+            setModalOpen(true)
+        }
+    }, [response, error, loading, navigate])
+
+    function handleModalClose(){
+        setModalOpen(false)
+        if (modalType === "success") {
+            navigate("/login")
+        }
+    }
+
+    async function handleReenviar() {
+        if (!emailDelToken) return
+        setResendLoading(true)
+        try {
+            await resendVerificarEmail(emailDelToken)
+            setModalTitle("Correo reenviado")
+            setModalMessage("Te enviamos un nuevo enlace de verificación a tu correo.")
+            setModalType("info")
+            setModalOpen(true)
+        } catch (err) {
+            setModalTitle("Error")
+            setModalMessage(err.message || "No se pudo reenviar el correo de verificación.")
+            setModalType("error")
+            setModalOpen(true)
+        } finally {
+            setResendLoading(false)
+        }
+    }
 
     return(
         <div className="verify-email-contenedor">
@@ -51,26 +98,6 @@ function VerifyEmailScreen(){
                         </button>
                     </>
                 }
-                { !loading && response && response.ok &&
-                    <>
-                        <p className="verify-email-mensaje verify-email-mensaje-exito">
-                            Tu correo se verificó correctamente.
-                        </p>
-                        <p className="verify-email-mensaje-secundario">
-                            Redirigiendo al inicio de sesión...
-                        </p>
-                    </>
-                }
-                { !loading && error &&
-                    <>
-                        <p className="verify-email-mensaje verify-email-mensaje-error">
-                            ERROR: {error}
-                        </p>
-                        <p className="verify-email-link">
-                            ¿No recibiste el correo? <a href="/registrarse">Regístrate aquí</a>
-                        </p>
-                    </>
-                }
                 { !loading && !response && !error && !token &&
                     <>
                         <p className="verify-email-mensaje">
@@ -81,6 +108,24 @@ function VerifyEmailScreen(){
                         </p>
                     </>
                 }
+
+                {/* Botón para reenviar el correo de verificación */}
+                {!loading && !response && emailDelToken && (
+                    <button type="button" onClick={handleReenviar} disabled={resendLoading} className="verify-email-boton-reenviar">
+                        {resendLoading ? "Reenviando..." : "Reenviar correo de verificación"}
+                    </button>
+                )}
+
+                {/* Modal (alerta) dentro de la tarjeta */}
+                {modalOpen && (
+                    <Modal
+                        open={modalOpen}
+                        onClose={handleModalClose}
+                        title={modalTitle}
+                        message={modalMessage}
+                        type={modalType}
+                    />
+                )}
             </div>
         </div>
     )
