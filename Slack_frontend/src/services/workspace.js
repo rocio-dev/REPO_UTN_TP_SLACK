@@ -40,3 +40,17 @@ export async function traerEspacioTrabajoPorId(workspace_id) {
 export async function traerMiembrosEspacioTrabajo(workspace_id) {
     return fetchWorkspaceApi(`/api/workspaces/${workspace_id}/members`, { method: 'GET' });
 }
+
+export async function eliminarEspacioTrabajo(workspace_id) {
+    return fetchWorkspaceApi(`/api/workspaces/${workspace_id}`, { method: 'DELETE' });
+}
+
+export async function actualizarEspacioTrabajo(workspace_id, { nombre, descripcion }) {
+    return fetchWorkspaceApi(`/api/workspaces/${workspace_id}`, {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ nombre, descripcion }),
+    });
+}

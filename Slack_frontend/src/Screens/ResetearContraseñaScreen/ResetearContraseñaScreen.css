@@ -125,3 +125,18 @@
 .resetear-contrasena-link a:hover {
     text-decoration: underline;
 }
+
+@media (max-width: 576px) {
+    .resetear-contrasena-tarjeta {
+        padding: 28px 20px;
+        border-radius: 1rem;
+    }
+
+    .resetear-contrasena-titulo {
+        font-size: 1.4rem;
+    }
+
+    .resetear-contrasena-subtitulo {
+        font-size: 0.9rem;
+    }
+}

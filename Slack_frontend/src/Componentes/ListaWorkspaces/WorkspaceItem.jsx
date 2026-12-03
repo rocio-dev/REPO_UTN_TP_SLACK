@@ -1,26 +1,9 @@
 import { Link } from "react-router";
 import slackIcon from "../../assets/slack-icon.png";
+import { avatarColor, getInitials } from "../../utils/avatar.utils";
 import "./WorkspaceItem.css";
 
 const SLACK_TEAM_AVATAR = slackIcon;
-
-function getInitials(nombre) {
-  if (!nombre) return "?";
-  const partes = nombre.trim().split(/\s+/);
-  if (partes.length >= 2) {
-    return (partes[0][0] + partes[1][0]).toUpperCase();
-  }
-  return partes[0][0].toUpperCase();
-}
-
-function avatarColor(nombre) {
-  let hash = 0;
-  for (let i = 0; i < nombre.length; i++) {
-    hash = nombre.charCodeAt(i) + ((hash << 5) - hash);
-  }
-  const hue = Math.abs(hash) % 360;
-  return `hsl(${hue}, 70%, 65%)`;
-}
 
 export default function WorkspaceItem({ espacio }) {
   const miembros = espacio.miembros ?? [];

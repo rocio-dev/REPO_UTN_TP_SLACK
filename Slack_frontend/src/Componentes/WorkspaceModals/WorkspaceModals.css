@@ -1,0 +1,168 @@
+.workspace-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 1000;
+}
+
+.workspace-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+  padding: 1.5rem;
+  text-align: left;
+}
+
+.workspace-modal-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: transparent;
+  border: none;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0.25rem 0.45rem;
+  border-radius: 6px;
+}
+
+.workspace-modal-close:hover {
+  background: #f3f4f6;
+  color: var(--text);
+}
+
+.workspace-modal-title {
+  margin: 0 0 0.75rem;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary);
+  padding-right: 1.75rem;
+}
+
+.workspace-modal-text {
+  margin: 0 0 1.25rem;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.workspace-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.workspace-modal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.workspace-modal-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.workspace-modal-input {
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--text);
+}
+
+.workspace-modal-input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.workspace-modal-error {
+  margin: 0.5rem 0 0;
+  font-size: 13px;
+  color: var(--error);
+  font-weight: 500;
+}
+
+.workspace-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.workspace-modal-btn {
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: background 0.15s;
+}
+
+.workspace-modal-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.workspace-modal-btn-cancel {
+  background: #f3f4f6;
+  color: var(--text);
+}
+
+.workspace-modal-btn-cancel:hover:not(:disabled) {
+  background: #e5e7eb;
+}
+
+.workspace-modal-btn-primary {
+  width: 100%;
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.workspace-modal-btn-primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.workspace-modal-btn-danger {
+  background: var(--error);
+  color: #ffffff;
+}
+
+.workspace-modal-btn-danger:hover:not(:disabled) {
+  background: #dc2626;
+}
+
+@media (max-width: 576px) {
+  .workspace-modal-card {
+    padding: 1.25rem;
+  }
+
+  .workspace-modal-title {
+    font-size: 16px;
+  }
+
+  .workspace-modal-input {
+    font-size: 16px;
+  }
+
+  .workspace-modal-actions {
+    flex-direction: column-reverse;
+    gap: 0.5rem;
+  }
+
+  .workspace-modal-actions .workspace-modal-btn {
+    width: 100%;
+  }
+}

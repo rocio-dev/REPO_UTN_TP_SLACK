@@ -139,3 +139,18 @@
 .resend-verify-link a:hover {
     text-decoration: underline;
 }
+
+@media (max-width: 576px) {
+    .resend-verify-tarjeta {
+        padding: 28px 20px;
+        border-radius: 1rem;
+    }
+
+    .resend-verify-titulo {
+        font-size: 1.4rem;
+    }
+
+    .resend-verify-subtitulo {
+        font-size: 0.9rem;
+    }
+}
