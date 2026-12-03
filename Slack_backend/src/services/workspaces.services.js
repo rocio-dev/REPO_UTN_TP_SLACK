@@ -102,7 +102,7 @@ export async function eliminarEspacioTrabajo(idEspacioTrabajo) {
     throw new ServerError("El id del espacio de trabajo es requerido", 400);
   }
 
-  const espacioTrabajo = await workspace_repository.EliminarEspacioTrabajaporId(idEspacioTrabajo);
+  const espacioTrabajo = await workspace_repository.EliminarEspacioTrabajoporId(idEspacioTrabajo);
 
   if (!espacioTrabajo) {
     throw new ServerError("No se encontro el espacio de trabajo", 404);
